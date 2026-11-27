@@ -14,18 +14,19 @@
 1. [Business Background](#1-business-background)
 2. [Motivation & Objectives](#2-motivation--objectives)
 3. [Project Deliverables](#3-project-deliverables)
-4. [Architecture](#4-architecture)
-5. [Step 1 — Enterprise Data Model](#5-step-1--enterprise-data-model)
-6. [Step 2 — Enterprise Data Catalog](#6-step-2--enterprise-data-catalog)
-7. [Step 3 — Data Quality Profiling & Cleansing](#7-step-3--data-quality-profiling--cleansing)
-8. [Step 4 — Data Quality Monitoring Dashboard](#8-step-4--data-quality-monitoring-dashboard)
-9. [Step 5 — MDM Architecture](#9-step-5--mdm-architecture)
-10. [Step 6 — MDM Matching Rules & Golden Record](#10-step-6--mdm-matching-rules--golden-record)
-11. [Step 7 — Data Governance Roles & Responsibilities](#11-step-7--data-governance-roles--responsibilities)
-12. [Standout Additions](#12-standout-additions)
-13. [Data Schema Reference](#13-data-schema-reference)
-14. [Key Findings Summary](#14-key-findings-summary)
-15. [File Index](#15-file-index)
+4. [Repository Structure](#4-repository-structure)
+5. [Architecture](#5-architecture)
+6. [Step 1 — Enterprise Data Model](#6-step-1--enterprise-data-model)
+7. [Step 2 — Enterprise Data Catalog](#7-step-2--enterprise-data-catalog)
+8. [Step 3 — Data Quality Profiling & Cleansing](#8-step-3--data-quality-profiling--cleansing)
+9. [Step 4 — Data Quality Monitoring Dashboard](#9-step-4--data-quality-monitoring-dashboard)
+10. [Step 5 — MDM Architecture](#10-step-5--mdm-architecture)
+11. [Step 6 — MDM Matching Rules & Golden Record](#11-step-6--mdm-matching-rules--golden-record)
+12. [Step 7 — Data Governance Roles & Responsibilities](#12-step-7--data-governance-roles--responsibilities)
+13. [Standout Additions](#13-standout-additions)
+14. [Data Schema Reference](#14-data-schema-reference)
+15. [Key Findings Summary](#15-key-findings-summary)
+16. [File Index](#16-file-index)
 
 ---
 
@@ -94,7 +95,21 @@ Rapid growth triggered compounding data quality problems — mischarges, lost re
 
 ---
 
-## 4. Architecture
+## 4. Repository Structure
+
+mdm-data-governance/
+├── catalog/
+│   └── sneakerpark-enterprise-data-catalog.xlsx   # Fixed spelling: sneakerpark & catalog
+├── reports/
+│   ├── SneakerPark_EDM_Report.pdf
+│   └── sneakerpark-data-governance.pdf
+├── sql/
+│   └── mdm_matching_rules.sql                     # Matches README filename
+├── .gitignore                                     # Ignore .DS_Store
+└── README.md                                      # Sync Section 15 File Index & file links
+
+
+## 5. Architecture
 
 ### Data Science / Data Governance Flow
 
@@ -226,7 +241,7 @@ CS Application ──── (nightly batch) ─────────►   │
 
 ---
 
-## 5. Step 1 — Enterprise Data Model
+## 6. Step 1 — Enterprise Data Model
 
 A conceptual ERD covering all five source systems in Crow's Foot / IE Notation with both **cardinality** and **optionality** specified.
 
@@ -260,7 +275,7 @@ A conceptual ERD covering all five source systems in Crow's Foot / IE Notation w
 
 ---
 
-## 6. Step 2 — Enterprise Data Catalog
+## 7. Step 2 — Enterprise Data Catalog
 
 ### Data Dictionary Summary
 
@@ -291,7 +306,7 @@ Documented in `sp_sheet_completed_final.xlsx` — **Data Dictionary** tab.
 
 ---
 
-## 7. Step 3 — Data Quality Profiling & Cleansing
+## 8. Step 3 — Data Quality Profiling & Cleansing
 
 All issues are documented in `sp_sheet_completed_final.xlsx` — **Data Quality Issues** tab.
 
@@ -349,7 +364,7 @@ All issues are documented in `sp_sheet_completed_final.xlsx` — **Data Quality 
 
 ---
 
-## 8. Step 4 — Data Quality Monitoring Dashboard
+## 9. Step 4 — Data Quality Monitoring Dashboard
 
 The dashboard monitors all six DQ metrics defined above. Available as:
 - `sneakerpark_dq_dashboard.html` — standalone HTML, open in any browser
@@ -370,7 +385,7 @@ The dashboard monitors all six DQ metrics defined above. Available as:
 
 ---
 
-## 9. Step 5 — MDM Architecture
+## 10. Step 5 — MDM Architecture
 
 ### Chosen Style: Consolidation MDM
 
@@ -403,7 +418,7 @@ Consolidation MDM is the only style that satisfies all constraints: it reads fro
 
 ---
 
-## 10. Step 6 — MDM Matching Rules & Golden Record
+## 11. Step 6 — MDM Matching Rules & Golden Record
 
 ### Item Matching Rules
 
@@ -470,7 +485,7 @@ JOIN usr.users u ON u.UserID = cs.UserID;
 
 ---
 
-## 11. Step 7 — Data Governance Roles & Responsibilities
+## 12. Step 7 — Data Governance Roles & Responsibilities
 
 SneakerPark's EDM program requires formalised governance across five aspects of data management. The table below summarises the required roles, their primary responsibilities, and the hiring recommendation.
 
@@ -486,7 +501,7 @@ SneakerPark's EDM program requires formalised governance across five aspects of 
 
 ---
 
-## 12. Standout Additions
+## 13. Standout Additions
 
 ### Standout 1 — Business Glossary
 
@@ -527,7 +542,7 @@ Full production-ready implementation in `mdm_matching_rules.sql`:
 
 ---
 
-## 13. Data Schema Reference
+## 14. Data Schema Reference
 
 ### `usr.users`
 | Column | Type | Required | Notes |
@@ -625,7 +640,7 @@ Full production-ready implementation in `mdm_matching_rules.sql`:
 
 ---
 
-## 14. Key Findings Summary
+## 15. Key Findings Summary
 
 ### Data Quality
 
@@ -658,7 +673,7 @@ Full production-ready implementation in `mdm_matching_rules.sql`:
 
 ---
 
-## 15. File Index
+## 16. File Index
 
 ```
 sneakerpark-edm-phase1/
@@ -675,6 +690,10 @@ sneakerpark-edm-phase1/
 ├── mdm_architecture.svg                # MDM architecture — dark hub
 └── dashboard.svg                       # DQ dashboard vector
 ```
+
+A full write-up of the methodology, results framing and business value is available in [MDM Data Management Report](reports/SneakerPark_EDM_Report.pdf).
+
+A summary presentation of this project is available in [MDM Data Management Presentation](reports/sneakerpark-data-governance.pdf).
 
 ### Quick Reference — Excel Tabs
 
